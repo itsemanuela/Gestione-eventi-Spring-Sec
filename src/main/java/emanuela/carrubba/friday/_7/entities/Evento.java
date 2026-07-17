@@ -44,6 +44,9 @@ public class Evento {
     @OneToMany(mappedBy = "evento")
     private List<Prenotazione> prenotazioni;
 
+    private int capacitaMassima;
+    private int postiOccupati;
+
     public Evento(String titolo, String descrizione, LocalDate data, String luogo, int postiDisponibili, Utente organizzatore) {
         this.titolo = titolo;
         this.descrizione = descrizione;
@@ -51,5 +54,9 @@ public class Evento {
         this.luogo = luogo;
         this.postiDisponibili = postiDisponibili;
         this.organizzatore = organizzatore;
+    }
+
+    public int getPostiDisponibili() {
+        return this.capacitaMassima - this.postiOccupati;
     }
 }

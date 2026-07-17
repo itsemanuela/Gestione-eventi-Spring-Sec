@@ -17,8 +17,8 @@ import java.util.UUID;
 
 public class Utente {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @NotBlank(message = "Il nome utente è obbligatorio")
     private String username;
