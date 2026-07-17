@@ -1,6 +1,7 @@
 package emanuela.carrubba.friday._7.controllers;
 
 import emanuela.carrubba.friday._7.dto.LoginDTO;
+import emanuela.carrubba.friday._7.dto.LoginResponseDTO;
 import emanuela.carrubba.friday._7.dto.UtenteDTO;
 import emanuela.carrubba.friday._7.dto.UtenteResponseDTO;
 import emanuela.carrubba.friday._7.entities.Utente;
@@ -34,8 +35,8 @@ public class AuthController {
 
     // POST /auth/login
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody LoginDTO loginDto) {
+    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginDTO loginDto) {
         String token = utenteService.autenticaEGeneraToken(loginDto);
-        return ResponseEntity.ok(token);
+        return ResponseEntity.ok(new LoginResponseDTO(token));
     }
 }

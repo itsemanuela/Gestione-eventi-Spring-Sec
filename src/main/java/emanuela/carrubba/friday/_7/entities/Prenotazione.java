@@ -10,7 +10,6 @@ import lombok.ToString;
 @Table(name = "prenotazioni")
 @Getter
 @Setter
-@ToString
 @NoArgsConstructor
 public class Prenotazione {
     @Id

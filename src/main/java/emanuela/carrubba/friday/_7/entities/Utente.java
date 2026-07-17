@@ -1,21 +1,25 @@
 package emanuela.carrubba.friday._7.entities;
 
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Collection;
 import java.util.List;
-import java.util.UUID;
+
 
 @Entity
 @Table(name = "utenti")
 @Getter
 @Setter
-@ToString
 @NoArgsConstructor
 
-public class Utente {
+public class Utente implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -34,11 +38,7 @@ public class Utente {
     @Enumerated(EnumType.STRING)
     private Ruolo ruolo; // Enum
 
-    @OneToMany(mappedBy = "organizzatore")
-    private List<Evento> eventiCreati;
 
-    @OneToMany(mappedBy = "utente")
-    private List<Prenotazione> prenotazioni;
 
     public Utente(String username, String email, String password, Ruolo ruolo) {
         this.username = username;
@@ -47,4 +47,16 @@ public class Utente {
         this.ruolo = ruolo;
     }
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(ruolo.toString()));
+    }
+
+    @Override
+    public String getUsername() {
+        return this.email;
+    }
+
+
 }
+

@@ -1,6 +1,7 @@
 package emanuela.carrubba.friday._7.security;
 
 import emanuela.carrubba.friday._7.entities.Utente;
+import emanuela.carrubba.friday._7.entities.exceptions.UnauthorizedException;
 import io.jsonwebtoken.Jwts;
 
 import io.jsonwebtoken.security.Keys;
@@ -23,7 +24,7 @@ public class JWTools {
             //scadenza del token
             .expiration(new Date((System.currentTimeMillis() + 1000 * 60 * 60 * 24)))
             //proprietario del token
-            .subject(String.valueOf(utente.getId()))
+            .subject(String.valueOf(utente.getUsername()))
             //firma del token con il mio segreto
             .signWith(Keys.hmacShaKeyFor(secret.getBytes())).compact();
     }
@@ -34,9 +35,19 @@ public class JWTools {
         //con parse leggo il token
         Jwts.parser().verifyWith(Keys.hmacShaKeyFor(secret.getBytes())).build().parse(token);}
         catch (Exception e){
-            System.out.println("Token invalido");
+            throw new UnauthorizedException("Token non valido o scaduto");
         }
         // se il token non è giusto lancio eccezione
 
+    }
+
+    //metodo estrarre email dal tooken
+    public String extractEmailFromToken(String token) {
+        return Jwts.parser()
+                .verifyWith(Keys.hmacShaKeyFor(secret.getBytes()))
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
     }
 }

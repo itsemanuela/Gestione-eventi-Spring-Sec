@@ -17,7 +17,6 @@ import java.util.List;
 @Table(name = "evento")
 @Getter
 @Setter
-@ToString
 @NoArgsConstructor
 public class Evento {
     @Id
@@ -41,8 +40,7 @@ public class Evento {
     @JoinColumn(name = "organizzatore_id")
     private Utente organizzatore;
 
-    @OneToMany(mappedBy = "evento")
-    private List<Prenotazione> prenotazioni;
+
 
     private int capacitaMassima;
     private int postiOccupati;
@@ -56,7 +54,5 @@ public class Evento {
         this.organizzatore = organizzatore;
     }
 
-    public int getPostiDisponibili() {
-        return this.capacitaMassima - this.postiOccupati;
-    }
+
 }
