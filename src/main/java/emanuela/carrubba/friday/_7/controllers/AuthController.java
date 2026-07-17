@@ -5,6 +5,7 @@ import emanuela.carrubba.friday._7.dto.LoginResponseDTO;
 import emanuela.carrubba.friday._7.dto.UtenteDTO;
 import emanuela.carrubba.friday._7.dto.UtenteResponseDTO;
 import emanuela.carrubba.friday._7.entities.Utente;
+import emanuela.carrubba.friday._7.services.AuthService;
 import emanuela.carrubba.friday._7.services.UtenteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
+    @Autowired
+    private AuthService authService;
     @Autowired
     private UtenteService utenteService;
 
@@ -35,8 +38,8 @@ public class AuthController {
 
     // POST /auth/login
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginDTO loginDto) {
-        String token = utenteService.autenticaEGeneraToken(loginDto);
-        return ResponseEntity.ok(new LoginResponseDTO(token));
+    public ResponseEntity<String> login(@RequestBody LoginDTO loginDTO) {
+        String token = authService.autenticaUtente(loginDTO.email(), loginDTO.password());
+        return ResponseEntity.ok(token);
     }
 }

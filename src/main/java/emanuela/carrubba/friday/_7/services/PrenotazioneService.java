@@ -1,7 +1,9 @@
 package emanuela.carrubba.friday._7.services;
 
+import emanuela.carrubba.friday._7.dto.PrenotazioneDTO;
 import emanuela.carrubba.friday._7.entities.Evento;
 import emanuela.carrubba.friday._7.entities.Prenotazione;
+import emanuela.carrubba.friday._7.entities.Utente;
 import emanuela.carrubba.friday._7.repository.EventoRepository;
 import emanuela.carrubba.friday._7.repository.PrenotazioneRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,18 +16,18 @@ public class PrenotazioneService {
     @Autowired
     private EventoRepository eventoRepository;
 
-    public Prenotazione prenotaEvento(Prenotazione prenotazione) {
-        Evento evento = prenotazione.getEvento();
+    public Prenotazione prenotaEvento(PrenotazioneDTO prenotazioneDTO, Utente utenteAutenticato) {
+        Evento evento = eventoRepository.findById(prenotazioneDTO.evento_id())
+                .orElseThrow(() -> new RuntimeException("Evento non trovato"));
 
-        //   metodo che calcola la differenza
         if (evento.getPostiDisponibili() <= 0) {
             throw new RuntimeException("Tutto esaurito! La location ha raggiunto la capienza massima.");
         }
 
-        // incremento i posti occupati
         evento.setPostiOccupati(evento.getPostiOccupati() + 1);
         eventoRepository.save(evento);
 
+        Prenotazione prenotazione = new Prenotazione(utenteAutenticato, evento);
         return prenotazioneRepository.save(prenotazione);
     }
 }

@@ -15,15 +15,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/eventi")
+@RequestMapping("/eventi")
 public class EventoController {
 
     @Autowired
     private EventoService eventoService;
 
     // POST http://localhost:3001/eventi
-    @PostMapping("/eventi")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PostMapping
     public ResponseEntity<Evento> creaEvento(@Valid @RequestBody EventoDTO eventoDTO,
                                              @AuthenticationPrincipal Utente utenteAutenticato) {
         return new ResponseEntity<>(eventoService.creaEvento(eventoDTO, utenteAutenticato), HttpStatus.CREATED);
