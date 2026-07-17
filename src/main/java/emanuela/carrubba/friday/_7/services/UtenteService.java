@@ -1,6 +1,8 @@
 package emanuela.carrubba.friday._7.services;
 
 import emanuela.carrubba.friday._7.dto.LoginDTO;
+import emanuela.carrubba.friday._7.dto.UtenteDTO;
+import emanuela.carrubba.friday._7.entities.Ruolo;
 import emanuela.carrubba.friday._7.entities.Utente;
 import emanuela.carrubba.friday._7.repository.UtenteRepository;
 import emanuela.carrubba.friday._7.security.JWTools;
@@ -25,13 +27,20 @@ public class UtenteService {
     private JWTools jwTools;
 
     // metodo per registrare un nuovo utente
-    public Utente salvaUtente(Utente utente) {
-        // controllo se l'email è già presente nel database
-        if (utenteRepository.findByEmail(utente.getEmail()).isPresent()) {
+    public Utente salvaUtente(UtenteDTO utenteDTO) {
+
+        if (utenteRepository.findByEmail(utenteDTO.email()).isPresent()) {
             throw new RuntimeException("Email già registrata!");
         }
 
-        return utenteRepository.save(utente);
+        Utente nuovoUtente = new Utente();
+        nuovoUtente.setUsername(utenteDTO.username());
+        nuovoUtente.setEmail(utenteDTO.email());
+        nuovoUtente.setPassword(passwordEncoder.encode(utenteDTO.password()));
+
+        nuovoUtente.setRuolo(Ruolo.PARTECIPANTE);
+
+        return utenteRepository.save(nuovoUtente);
     }
 
 

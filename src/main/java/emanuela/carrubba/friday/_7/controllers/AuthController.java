@@ -1,6 +1,8 @@
 package emanuela.carrubba.friday._7.controllers;
 
 import emanuela.carrubba.friday._7.dto.LoginDTO;
+import emanuela.carrubba.friday._7.dto.UtenteDTO;
+import emanuela.carrubba.friday._7.dto.UtenteResponseDTO;
 import emanuela.carrubba.friday._7.entities.Utente;
 import emanuela.carrubba.friday._7.services.UtenteService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +22,14 @@ public class AuthController {
 
     //  /auth/register
     @PostMapping("/register")
-    public ResponseEntity<Utente> register(@RequestBody Utente utente) {
-        return new ResponseEntity<>(utenteService.salvaUtente(utente), HttpStatus.CREATED);
+    public ResponseEntity<UtenteResponseDTO> register(@RequestBody UtenteDTO utenteDTO) {
+        Utente utenteSalvato = utenteService.salvaUtente(utenteDTO);
+        UtenteResponseDTO response = new UtenteResponseDTO(
+                utenteSalvato.getUsername(),
+                utenteSalvato.getEmail()
+        );
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     // POST /auth/login

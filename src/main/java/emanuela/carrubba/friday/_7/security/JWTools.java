@@ -2,7 +2,7 @@ package emanuela.carrubba.friday._7.security;
 
 import emanuela.carrubba.friday._7.entities.Utente;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
