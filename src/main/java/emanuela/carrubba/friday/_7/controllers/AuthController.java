@@ -23,7 +23,9 @@ public class AuthController {
     private AuthService authService;
     @Autowired
     private UtenteService utenteService;
-
+//**********************************************************************//
+    //non ho mai consegnato un progetto cosi ma ho avuto tantissimi problemi e bug stackoverflow, ho perso tantissimo tempo
+    // a cercare di capire i problemi che ho avutogit add
     //  /auth/register
     @PostMapping("/register")
     public ResponseEntity<UtenteResponseDTO> register(@RequestBody UtenteDTO utenteDTO) {
